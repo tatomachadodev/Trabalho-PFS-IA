@@ -1,0 +1,77 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum StatusAgendamento {
+  AGENDADO
+  CONCLUIDO
+  CANCELADO
+}
+
+model Cliente {
+  id           String        @id @default(uuid())
+  nome         String
+  telefone     String
+  email        String?
+  observacoes  String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  agendamentos Agendamento[]
+
+  @@map("clientes")
+}
+
+model Funcionario {
+  id           String        @id @default(uuid())
+  nome         String
+  telefone     String
+  email        String?
+  cargo        String
+  ativo        Boolean       @default(true)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  agendamentos Agendamento[]
+
+  @@map("funcionarios")
+}
+
+model Agendamento {
+  id           String             @id @default(uuid())
+  clienteId    String
+  funcionarioId String?
+  data         DateTime
+  horario      String
+  servico      String
+  barbeiro     String
+  status       StatusAgendamento  @default(AGENDADO)
+  observacoes  String?
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+
+  cliente      Cliente            @relation(fields: [clienteId], references: [id], onDelete: Cascade)
+  funcionario  Funcionario?       @relation(fields: [funcionarioId], references: [id], onDelete: SetNull)
+
+  @@unique([data, horario, barbeiro])
+  @@map("agendamentos")
+}
+
+model Produto {
+  id                 String    @id @default(uuid())
+  nome               String
+  categoria          String?
+  quantidade         Int
+  quantidadeMinima   Int
+  preco              Decimal?  @db.Decimal(10, 2)
+  descricao          String?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@map("produtos")
+}

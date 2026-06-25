@@ -1,0 +1,578 @@
+===== PROMPT 1 - Ideia =====
+Quero criar um sistema interno simples para uma barbearia.
+O sistema deve ser usado apenas pelos funcionários da barbearia, não pelos clientes.
+
+A ideia inicial é ter:
+
+* cadastro de clientes;
+* controle de agendamentos;
+* controle de estoque de produtos;
+* alerta de estoque baixo.
+
+Crie uma proposta simples para esse sistema, explicando:
+
+* objetivo do sistema;
+* problema que ele resolve;
+* principais funcionalidades;
+* entidades necessárias;
+* regras de negócio simples;
+* telas principais.
+
+Mantenha o escopo pequeno, adequado para um trabalho acadêmico Full Stack, evitando funcionalidades avançadas pagamento online, integração com WhatsApp ou comissão de barbeiros.
+
+===== PROMPT 2 - Refinamento do Escopo =====
+
+Com base na proposta inicial do Sistema Interno de Barbearia, refine o escopo do projeto para um MVP acadêmico Full Stack.
+
+O sistema será usado internamente pelos funcionários da barbearia.
+
+O MVP deve conter:
+
+1. Autenticação
+
+* tela de login;
+* cadastro de funcionários;
+* acesso ao sistema somente após login.
+
+2. Clientes
+
+* cadastro de clientes;
+* listagem de clientes;
+* edição de clientes;
+* exclusão de clientes.
+
+3. Agendamentos
+
+* cadastro de agendamentos;
+* listagem de agendamentos;
+* edição de agendamentos;
+* exclusão de agendamentos;
+* alteração de status do agendamento: agendado, concluído ou cancelado;
+* vínculo do agendamento com um cliente.
+
+4. Produtos / Estoque
+
+* cadastro de produtos;
+* listagem de produtos;
+* edição de produtos;
+* exclusão de produtos;
+* controle de quantidade em estoque;
+* quantidade mínima de estoque;
+* alerta visual para produtos com estoque baixo.
+
+5. Relatórios simples
+
+* total de clientes cadastrados;
+* total de agendamentos;
+* total de agendamentos por status;
+* produtos com estoque baixo;
+* agendamentos do dia;
+* serviços mais agendados.
+
+Não inclua funcionalidades avançadas como:
+
+* pagamento online;
+* integração com WhatsApp;
+* comissão de barbeiros;
+* controle de caixa completo;
+* aplicativo para clientes;
+* relatórios financeiros avançados.
+
+Organize a resposta em:
+
+* objetivo do sistema;
+* funcionalidades do MVP;
+* funcionalidades fora do escopo;
+* entidades finais;
+* regras de negócio;
+* telas do sistema;
+* observações sobre a complexidade do projeto.
+
+Mantenha a proposta viável para um trabalho acadêmico de Programação Full Stack, mas com funcionalidades suficientes para demonstrar front-end, back-end, banco de dados, autenticação e uso de IA no desenvolvimento.
+
+===== PROMPT 3 - Arquitetura do Projeto =====
+
+A aplicação será desenvolvida com as seguintes tecnologias:
+
+Front-end:
+
+* React
+* TypeScript
+* Vite
+
+Back-end:
+
+* Node.js
+* Express
+* TypeScript
+
+Banco de dados:
+
+* PostgreSQL
+
+ORM:
+
+* Prisma
+
+O sistema terá as seguintes funcionalidades:
+
+* login de funcionários;
+* cadastro de funcionários;
+* cadastro, listagem, edição e exclusão de clientes;
+* cadastro, listagem, edição e exclusão de agendamentos;
+* alteração de status do agendamento: agendado, concluído ou cancelado;
+* cadastro, listagem, edição e exclusão de produtos;
+* controle de estoque;
+* alerta de estoque baixo;
+* relatórios simples no dashboard.
+
+Crie uma proposta de arquitetura para esse projeto Full Stack.
+
+Organize a resposta em:
+
+1. Estrutura geral de pastas do projeto
+
+* separar front-end e back-end;
+* sugerir nomes de pastas e arquivos principais.
+
+2. Estrutura do front-end
+
+* páginas necessárias;
+* componentes principais;
+* serviços para consumir a API;
+* organização das rotas.
+
+3. Estrutura do back-end
+
+* organização em routes, controllers, services e repositories;
+* arquivos principais;
+* middlewares necessários;
+* autenticação.
+
+4. Modelos do banco de dados
+
+* Funcionário;
+* Cliente;
+* Agendamento;
+* Produto.
+
+5. Principais rotas da API
+
+* rotas de autenticação;
+* rotas de funcionários;
+* rotas de clientes;
+* rotas de agendamentos;
+* rotas de produtos;
+* rotas de relatórios.
+
+6. Fluxo geral do sistema
+
+* como o usuário faz login;
+* como o front-end se comunica com o back-end;
+* como o back-end acessa o banco usando Prisma;
+* como os dados aparecem no dashboard.
+
+Mantenha a arquitetura simples, organizada e adequada para um trabalho acadêmico.
+
+==== PROMPT 4 - CRIAR SCHEMA E PROJETO INICIAL
+
+Agora quero iniciar o desenvolvimento do Sistema Interno de Barbearia.
+
+Crie a estrutura inicial do projeto Full Stack usando:
+
+Front-end:
+
+* React
+* TypeScript
+* Vite
+
+Back-end:
+
+* Node.js
+* Express
+* TypeScript
+
+Banco de dados:
+
+* PostgreSQL
+
+ORM:
+
+* Prisma
+
+O projeto deve ser separado em duas pastas principais:
+
+* frontend
+* backend
+
+Crie a estrutura inicial necessária para o projeto rodar localmente.
+
+No back-end, configure:
+
+* Express;
+* TypeScript;
+* CORS;
+* dotenv;
+* Prisma;
+* conexão com PostgreSQL;
+* estrutura de pastas com routes, controllers, services, repositories, middlewares e prisma;
+* arquivo server.ts;
+* arquivo app.ts;
+* rota inicial GET /health retornando uma mensagem de sucesso.
+
+No front-end, configure:
+
+* React com Vite;
+* TypeScript;
+* estrutura de pastas com pages, components, services, routes, contexts, hooks e types;
+* uma tela inicial simples;
+* configuração básica para consumir a API do back-end.
+
+Também crie:
+
+* os comandos necessários para instalar as dependências;
+* os scripts do package.json;
+* o arquivo .env.example do back-end;
+* instruções para rodar o front-end e o back-end localmente.
+
+Não implemente ainda login, CRUDs, autenticação ou telas completas.
+
+Neste momento, quero apenas a base inicial do projeto funcionando.
+
+==== PROMPT 5 - Desenvolvimento geral
+
+
+Continue a partir do projeto base já criado. Não recrie o projeto do zero.
+
+Desenvolva o sistema completo para o trabalho acadêmico de Programação Full Stack.
+
+Contexto do projeto:
+
+Sistema interno para barbearia, utilizado apenas pelos funcionários.
+O sistema deve ter apenas as funcionalidades principais:
+
+* cadastro de clientes;
+* cadastro de agendamentos;
+* controle simples de estoque de produtos;
+* dashboard com resumo geral.
+
+Stack do projeto:
+
+* Front-end: React + Vite
+* Back-end: Express
+* ORM: Prisma
+* Banco de dados: PostgreSQL
+
+Não adicione funcionalidades fora desse escopo, como pagamento, financeiro, emissão de nota, login avançado, permissões complexas ou área do cliente.
+
+---
+
+## 1. Banco de dados com Prisma
+
+Crie/ajuste o schema do Prisma com as seguintes entidades:
+
+### Cliente
+
+Campos:
+
+* id
+* nome
+* telefone
+* email
+* observacoes
+* createdAt
+* updatedAt
+
+Regras:
+
+* nome é obrigatório;
+* telefone é obrigatório;
+* email é opcional;
+* observacoes é opcional.
+
+### Agendamento
+
+Campos:
+
+* id
+* clienteId
+* data
+* horario
+* servico
+* barbeiro
+* status
+* observacoes
+* createdAt
+* updatedAt
+
+Regras:
+
+* um agendamento deve estar vinculado a um cliente;
+* data, horário, serviço e barbeiro são obrigatórios;
+* status pode ser: AGENDADO, CONCLUIDO ou CANCELADO;
+* não permitir dois agendamentos no mesmo dia, horário e barbeiro.
+
+### Produto
+
+Campos:
+
+* id
+* nome
+* categoria
+* quantidade
+* quantidadeMinima
+* preco
+* descricao
+* createdAt
+* updatedAt
+
+Regras:
+
+* nome é obrigatório;
+* quantidade é obrigatória;
+* quantidadeMinima é obrigatória;
+* preço pode ser opcional;
+* quando quantidade for menor ou igual à quantidadeMinima, o produto deve ser considerado com estoque baixo.
+
+---
+
+## 2. Back-end
+
+Implemente uma API REST organizada.
+
+Crie rotas, controllers e services para:
+
+### Clientes
+
+* GET /clientes
+* GET /clientes/:id
+* POST /clientes
+* PUT /clientes/:id
+* DELETE /clientes/:id
+
+### Agendamentos
+
+* GET /agendamentos
+* GET /agendamentos/:id
+* POST /agendamentos
+* PUT /agendamentos/:id
+* DELETE /agendamentos/:id
+
+### Produtos
+
+* GET /produtos
+* GET /produtos/:id
+* POST /produtos
+* PUT /produtos/:id
+* DELETE /produtos/:id
+
+### Dashboard
+
+Criar uma rota:
+
+* GET /dashboard
+
+Essa rota deve retornar:
+
+* quantidade total de clientes;
+* quantidade total de agendamentos;
+* quantidade de agendamentos do dia;
+* quantidade total de produtos;
+* produtos com estoque baixo;
+* próximos agendamentos.
+
+---
+
+## 3. Validações do back-end
+
+Implemente validações simples:
+
+### Cliente
+
+* não permitir cadastrar cliente sem nome;
+* não permitir cadastrar cliente sem telefone.
+
+### Agendamento
+
+* não permitir agendamento sem cliente;
+* não permitir agendamento sem data;
+* não permitir agendamento sem horário;
+* não permitir agendamento sem serviço;
+* não permitir agendamento sem barbeiro;
+* não permitir dois agendamentos no mesmo dia, horário e barbeiro.
+
+### Produto
+
+* não permitir produto sem nome;
+* não permitir quantidade negativa;
+* não permitir quantidade mínima negativa;
+* não permitir preço negativo.
+
+Retorne mensagens de erro claras em português.
+
+---
+
+## 4. Front-end
+
+Mantenha o estilo visual atual do projeto, mas transforme a aplicação em um sistema funcional.
+
+Crie as seguintes telas:
+
+### Dashboard
+
+A tela inicial deve mostrar:
+
+* total de clientes;
+* total de agendamentos;
+* agendamentos do dia;
+* total de produtos;
+* produtos com estoque baixo;
+* lista dos próximos agendamentos.
+
+### Clientes
+
+Criar uma tela para:
+
+* listar clientes;
+* cadastrar cliente;
+* editar cliente;
+* excluir cliente.
+
+Campos do formulário:
+
+* nome;
+* telefone;
+* email;
+* observações.
+
+### Agendamentos
+
+Criar uma tela para:
+
+* listar agendamentos;
+* cadastrar agendamento;
+* editar agendamento;
+* excluir agendamento;
+* alterar status do agendamento.
+
+Campos do formulário:
+
+* cliente;
+* data;
+* horário;
+* serviço;
+* barbeiro;
+* status;
+* observações.
+
+O campo cliente deve ser um select carregado com os clientes cadastrados.
+
+### Produtos
+
+Criar uma tela para:
+
+* listar produtos;
+* cadastrar produto;
+* editar produto;
+* excluir produto.
+
+Campos do formulário:
+
+* nome;
+* categoria;
+* quantidade;
+* quantidade mínima;
+* preço;
+* descrição.
+
+Produtos com estoque baixo devem aparecer destacados visualmente.
+
+---
+
+## 5. Integração front-end e back-end
+
+Crie uma camada de services no front-end para consumir a API.
+
+Exemplo de organização esperada:
+
+* services/clientesService.ts
+* services/agendamentosService.ts
+* services/produtosService.ts
+* services/dashboardService.ts
+
+Evite chamar fetch ou axios diretamente espalhado pelos componentes.
+
+---
+
+## 6. Navegação
+
+O menu lateral já possui:
+
+* Dashboard
+* Clientes
+* Agendamentos
+* Produtos
+
+Faça cada item navegar para sua respectiva tela.
+
+---
+
+## 7. Organização do código
+
+Organize o projeto de forma simples e clara.
+
+No back-end, separar:
+
+* routes
+* controllers
+* services
+* prisma
+
+No front-end, separar:
+
+* pages
+* components
+* services
+* types
+
+---
+
+## 8. Interface
+
+A interface deve ser simples, limpa e acadêmica.
+
+Não precisa ser um design avançado, mas deve ser organizada.
+
+Use:
+
+* cards no dashboard;
+* tabelas ou listas para exibir registros;
+* formulários simples;
+* botões de editar e excluir;
+* mensagens básicas de erro e sucesso.
+
+---
+
+## 9. Entrega esperada
+
+Ao final, o projeto deve permitir:
+
+* cadastrar, listar, editar e excluir clientes;
+* cadastrar, listar, editar e excluir agendamentos;
+* cadastrar, listar, editar e excluir produtos;
+* visualizar um dashboard com dados reais vindos do banco;
+* rodar front-end, back-end e banco corretamente.
+
+Também mostre ao final:
+
+* quais arquivos foram criados;
+* quais arquivos foram alterados;
+* comandos necessários para rodar o projeto;
+* comandos necessários para executar as migrations do Prisma.
+
+
+--- TODO
+
+Falta adicionar React hook form, React Router Dom
+Adicionar a parte de funcionários e relatórios
+Melhorar o design
