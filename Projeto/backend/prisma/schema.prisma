@@ -7,71 +7,128 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum StatusAgendamento {
-  AGENDADO
-  CONCLUIDO
-  CANCELADO
-}
-
-model Cliente {
+model Customer {
   id           String        @id @default(uuid())
-  nome         String
-  telefone     String
+  name         String
+  phone        String
   email        String?
-  observacoes  String?
+  birthDate    DateTime?
+  notes        String?
+  active       Boolean       @default(true)
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
+  deletedAt    DateTime?
 
-  agendamentos Agendamento[]
+  appointments Appointment[]
 
-  @@map("clientes")
+  @@map("customers")
 }
 
-model Funcionario {
+model Employee {
   id           String        @id @default(uuid())
-  nome         String
-  telefone     String
+  name         String
+  phone        String?
   email        String?
-  cargo        String
-  ativo        Boolean       @default(true)
+  role         EmployeeRole  @default(BARBER)
+  active       Boolean       @default(true)
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
+  deletedAt    DateTime?
 
-  agendamentos Agendamento[]
+  appointments Appointment[]
 
-  @@map("funcionarios")
+  @@map("employees")
 }
 
-model Agendamento {
-  id           String             @id @default(uuid())
-  clienteId    String
-  funcionarioId String?
-  data         DateTime
-  horario      String
-  servico      String
-  barbeiro     String
-  status       StatusAgendamento  @default(AGENDADO)
-  observacoes  String?
-  createdAt    DateTime           @default(now())
-  updatedAt    DateTime           @updatedAt
+model Appointment {
+  id          String             @id @default(uuid())
+  customerId  String
+  employeeId  String
+  date        DateTime
+  time        String
+  service     String
+  status      AppointmentStatus  @default(SCHEDULED)
+  notes       String?
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+  canceledAt  DateTime?
 
-  cliente      Cliente            @relation(fields: [clienteId], references: [id], onDelete: Cascade)
-  funcionario  Funcionario?       @relation(fields: [funcionarioId], references: [id], onDelete: SetNull)
+  customer    Customer           @relation(fields: [customerId], references: [id])
+  employee    Employee           @relation(fields: [employeeId], references: [id])
 
-  @@unique([data, horario, barbeiro])
-  @@map("agendamentos")
+  @@index([customerId])
+  @@index([employeeId])
+  @@index([date])
+  @@index([status])
+  @@map("appointments")
 }
 
-model Produto {
-  id                 String    @id @default(uuid())
-  nome               String
-  categoria          String?
-  quantidade         Int
-  quantidadeMinima   Int
-  preco              Decimal?  @db.Decimal(10, 2)
-  descricao          String?
-  createdAt          DateTime  @default(now())
-  updatedAt          DateTime  @updatedAt
+model Product {
+  id              String          @id @default(uuid())
+  name            String
+  description     String?
+  stockQuantity   Int             @default(0)
+  minimumQuantity Int             @default(0)
+  costPrice       Decimal?
+  salePrice       Decimal?
+  active          Boolean         @default(true)
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  deletedAt       DateTime?
 
-  @@map("produtos")
+  stockMovements  StockMovement[]
+
+  @@map("products")
+}
+
+model StockMovement {
+  id         String             @id @default(uuid())
+  productId  String
+  type       StockMovementType
+  quantity   Int
+  reason     String?
+  createdAt  DateTime           @default(now())
+
+  product    Product            @relation(fields: [productId], references: [id])
+
+  @@index([productId])
+  @@index([type])
+  @@index([createdAt])
+  @@map("stock_movements")
+}
+
+model User {
+  id           String    @id @default(uuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         UserRole  @default(EMPLOYEE)
+  active       Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([role])
+  @@map("users")
+}
+
+enum AppointmentStatus {
+  SCHEDULED
+  COMPLETED
+  CANCELED
+}
+
+enum StockMovementType {
+  INPUT
+  OUTPUT
+}
+
+enum EmployeeRole {
+  ADMINISTRATOR
+  BARBER
+  ASSISTANT
+}
+
+enum UserRole {
+  ADMIN
+  EMPLOYEE
 }

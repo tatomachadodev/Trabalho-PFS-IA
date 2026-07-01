@@ -1,40 +1,17 @@
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3333";
+import axios from "axios";
 
-async function request<T>(path: string, options?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_URL}${path}`, {
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...options?.headers,
-    },
-  });
+const apiBaseUrl = import.meta.env.VITE_API_URL ?? "http://localhost:3333";
 
-  if (!response.ok) {
-    const error = await response.json().catch(() => null);
-    throw new Error(error?.message || "Erro ao consumir a API.");
+export const api = axios.create({
+  baseURL: apiBaseUrl,
+});
+
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem("barbershop-token") ?? sessionStorage.getItem("barbershop-token");
+
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
   }
 
-  if (response.status === 204) {
-    return undefined as T;
-  }
-
-  return response.json() as Promise<T>;
-}
-
-export const api = {
-  get: <T>(path: string) => request<T>(path),
-  post: <T>(path: string, body: unknown) =>
-    request<T>(path, {
-      method: "POST",
-      body: JSON.stringify(body),
-    }),
-  put: <T>(path: string, body: unknown) =>
-    request<T>(path, {
-      method: "PUT",
-      body: JSON.stringify(body),
-    }),
-  delete: <T>(path: string) =>
-    request<T>(path, {
-      method: "DELETE",
-    }),
-};
+  return config;
+});

@@ -1,9 +1,7 @@
-import "dotenv/config";
 import { app } from "./app";
+import { env } from "./config/env";
+import { logger } from "./config/logger";
 
-const port = Number(process.env.PORT) || 3333;
-
-app.listen(port, () => {
-  console.log(`Servidor rodando em http://localhost:${port}`);
+app.listen(env.PORT, () => {
+  logger.info({ port: env.PORT }, "API server started");
 });
-

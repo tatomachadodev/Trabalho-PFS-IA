@@ -1,578 +1,1275 @@
-===== PROMPT 1 - Ideia =====
-Quero criar um sistema interno simples para uma barbearia.
-O sistema deve ser usado apenas pelos funcionários da barbearia, não pelos clientes.
-
-A ideia inicial é ter:
-
-* cadastro de clientes;
-* controle de agendamentos;
-* controle de estoque de produtos;
-* alerta de estoque baixo.
-
-Crie uma proposta simples para esse sistema, explicando:
-
-* objetivo do sistema;
-* problema que ele resolve;
-* principais funcionalidades;
-* entidades necessárias;
-* regras de negócio simples;
-* telas principais.
-
-Mantenha o escopo pequeno, adequado para um trabalho acadêmico Full Stack, evitando funcionalidades avançadas pagamento online, integração com WhatsApp ou comissão de barbeiros.
-
-===== PROMPT 2 - Refinamento do Escopo =====
-
-Com base na proposta inicial do Sistema Interno de Barbearia, refine o escopo do projeto para um MVP acadêmico Full Stack.
-
-O sistema será usado internamente pelos funcionários da barbearia.
-
-O MVP deve conter:
-
-1. Autenticação
-
-* tela de login;
-* cadastro de funcionários;
-* acesso ao sistema somente após login.
-
-2. Clientes
-
-* cadastro de clientes;
-* listagem de clientes;
-* edição de clientes;
-* exclusão de clientes.
-
-3. Agendamentos
-
-* cadastro de agendamentos;
-* listagem de agendamentos;
-* edição de agendamentos;
-* exclusão de agendamentos;
-* alteração de status do agendamento: agendado, concluído ou cancelado;
-* vínculo do agendamento com um cliente.
-
-4. Produtos / Estoque
-
-* cadastro de produtos;
-* listagem de produtos;
-* edição de produtos;
-* exclusão de produtos;
-* controle de quantidade em estoque;
-* quantidade mínima de estoque;
-* alerta visual para produtos com estoque baixo.
-
-5. Relatórios simples
-
-* total de clientes cadastrados;
-* total de agendamentos;
-* total de agendamentos por status;
-* produtos com estoque baixo;
-* agendamentos do dia;
-* serviços mais agendados.
-
-Não inclua funcionalidades avançadas como:
-
-* pagamento online;
-* integração com WhatsApp;
-* comissão de barbeiros;
-* controle de caixa completo;
-* aplicativo para clientes;
-* relatórios financeiros avançados.
-
-Organize a resposta em:
-
-* objetivo do sistema;
-* funcionalidades do MVP;
-* funcionalidades fora do escopo;
-* entidades finais;
-* regras de negócio;
-* telas do sistema;
-* observações sobre a complexidade do projeto.
-
-Mantenha a proposta viável para um trabalho acadêmico de Programação Full Stack, mas com funcionalidades suficientes para demonstrar front-end, back-end, banco de dados, autenticação e uso de IA no desenvolvimento.
-
-===== PROMPT 3 - Arquitetura do Projeto =====
-
-A aplicação será desenvolvida com as seguintes tecnologias:
-
-Front-end:
-
-* React
-* TypeScript
-* Vite
-
-Back-end:
-
-* Node.js
-* Express
-* TypeScript
-
-Banco de dados:
-
-* PostgreSQL
-
-ORM:
-
-* Prisma
-
-O sistema terá as seguintes funcionalidades:
-
-* login de funcionários;
-* cadastro de funcionários;
-* cadastro, listagem, edição e exclusão de clientes;
-* cadastro, listagem, edição e exclusão de agendamentos;
-* alteração de status do agendamento: agendado, concluído ou cancelado;
-* cadastro, listagem, edição e exclusão de produtos;
-* controle de estoque;
-* alerta de estoque baixo;
-* relatórios simples no dashboard.
-
-Crie uma proposta de arquitetura para esse projeto Full Stack.
-
-Organize a resposta em:
-
-1. Estrutura geral de pastas do projeto
-
-* separar front-end e back-end;
-* sugerir nomes de pastas e arquivos principais.
-
-2. Estrutura do front-end
-
-* páginas necessárias;
-* componentes principais;
-* serviços para consumir a API;
-* organização das rotas.
-
-3. Estrutura do back-end
-
-* organização em routes, controllers, services e repositories;
-* arquivos principais;
-* middlewares necessários;
-* autenticação.
-
-4. Modelos do banco de dados
-
-* Funcionário;
-* Cliente;
-* Agendamento;
-* Produto.
-
-5. Principais rotas da API
-
-* rotas de autenticação;
-* rotas de funcionários;
-* rotas de clientes;
-* rotas de agendamentos;
-* rotas de produtos;
-* rotas de relatórios.
-
-6. Fluxo geral do sistema
-
-* como o usuário faz login;
-* como o front-end se comunica com o back-end;
-* como o back-end acessa o banco usando Prisma;
-* como os dados aparecem no dashboard.
-
-Mantenha a arquitetura simples, organizada e adequada para um trabalho acadêmico.
-
-==== PROMPT 4 - CRIAR SCHEMA E PROJETO INICIAL
-
-Agora quero iniciar o desenvolvimento do Sistema Interno de Barbearia.
-
-Crie a estrutura inicial do projeto Full Stack usando:
-
-Front-end:
-
-* React
-* TypeScript
-* Vite
-
-Back-end:
-
-* Node.js
-* Express
-* TypeScript
-
-Banco de dados:
-
-* PostgreSQL
-
-ORM:
-
-* Prisma
-
-O projeto deve ser separado em duas pastas principais:
-
-* frontend
-* backend
-
-Crie a estrutura inicial necessária para o projeto rodar localmente.
-
-No back-end, configure:
-
-* Express;
-* TypeScript;
-* CORS;
-* dotenv;
-* Prisma;
-* conexão com PostgreSQL;
-* estrutura de pastas com routes, controllers, services, repositories, middlewares e prisma;
-* arquivo server.ts;
-* arquivo app.ts;
-* rota inicial GET /health retornando uma mensagem de sucesso.
-
-No front-end, configure:
-
-* React com Vite;
-* TypeScript;
-* estrutura de pastas com pages, components, services, routes, contexts, hooks e types;
-* uma tela inicial simples;
-* configuração básica para consumir a API do back-end.
-
-Também crie:
-
-* os comandos necessários para instalar as dependências;
-* os scripts do package.json;
-* o arquivo .env.example do back-end;
-* instruções para rodar o front-end e o back-end localmente.
-
-Não implemente ainda login, CRUDs, autenticação ou telas completas.
-
-Neste momento, quero apenas a base inicial do projeto funcionando.
-
-==== PROMPT 5 - Desenvolvimento geral
-
-
-Continue a partir do projeto base já criado. Não recrie o projeto do zero.
-
-Desenvolva o sistema completo para o trabalho acadêmico de Programação Full Stack.
-
-Contexto do projeto:
-
-Sistema interno para barbearia, utilizado apenas pelos funcionários.
-O sistema deve ter apenas as funcionalidades principais:
-
-* cadastro de clientes;
-* cadastro de agendamentos;
-* controle simples de estoque de produtos;
-* dashboard com resumo geral.
-
-Stack do projeto:
-
-* Front-end: React + Vite
-* Back-end: Express
-* ORM: Prisma
-* Banco de dados: PostgreSQL
-
-Não adicione funcionalidades fora desse escopo, como pagamento, financeiro, emissão de nota, login avançado, permissões complexas ou área do cliente.
-
----
-
-## 1. Banco de dados com Prisma
-
-Crie/ajuste o schema do Prisma com as seguintes entidades:
-
-### Cliente
-
-Campos:
-
-* id
-* nome
-* telefone
-* email
-* observacoes
-* createdAt
-* updatedAt
-
-Regras:
-
-* nome é obrigatório;
-* telefone é obrigatório;
-* email é opcional;
-* observacoes é opcional.
-
-### Agendamento
-
-Campos:
-
-* id
-* clienteId
-* data
-* horario
-* servico
-* barbeiro
-* status
-* observacoes
-* createdAt
-* updatedAt
-
-Regras:
-
-* um agendamento deve estar vinculado a um cliente;
-* data, horário, serviço e barbeiro são obrigatórios;
-* status pode ser: AGENDADO, CONCLUIDO ou CANCELADO;
-* não permitir dois agendamentos no mesmo dia, horário e barbeiro.
-
-### Produto
-
-Campos:
-
-* id
-* nome
-* categoria
-* quantidade
-* quantidadeMinima
-* preco
-* descricao
-* createdAt
-* updatedAt
-
-Regras:
-
-* nome é obrigatório;
-* quantidade é obrigatória;
-* quantidadeMinima é obrigatória;
-* preço pode ser opcional;
-* quando quantidade for menor ou igual à quantidadeMinima, o produto deve ser considerado com estoque baixo.
-
----
-
-## 2. Back-end
-
-Implemente uma API REST organizada.
-
-Crie rotas, controllers e services para:
-
-### Clientes
-
-* GET /clientes
-* GET /clientes/:id
-* POST /clientes
-* PUT /clientes/:id
-* DELETE /clientes/:id
-
-### Agendamentos
-
-* GET /agendamentos
-* GET /agendamentos/:id
-* POST /agendamentos
-* PUT /agendamentos/:id
-* DELETE /agendamentos/:id
-
-### Produtos
-
-* GET /produtos
-* GET /produtos/:id
-* POST /produtos
-* PUT /produtos/:id
-* DELETE /produtos/:id
-
-### Dashboard
-
-Criar uma rota:
-
-* GET /dashboard
-
-Essa rota deve retornar:
-
-* quantidade total de clientes;
-* quantidade total de agendamentos;
-* quantidade de agendamentos do dia;
-* quantidade total de produtos;
-* produtos com estoque baixo;
-* próximos agendamentos.
-
----
-
-## 3. Validações do back-end
-
-Implemente validações simples:
-
-### Cliente
-
-* não permitir cadastrar cliente sem nome;
-* não permitir cadastrar cliente sem telefone.
-
-### Agendamento
-
-* não permitir agendamento sem cliente;
-* não permitir agendamento sem data;
-* não permitir agendamento sem horário;
-* não permitir agendamento sem serviço;
-* não permitir agendamento sem barbeiro;
-* não permitir dois agendamentos no mesmo dia, horário e barbeiro.
-
-### Produto
-
-* não permitir produto sem nome;
-* não permitir quantidade negativa;
-* não permitir quantidade mínima negativa;
-* não permitir preço negativo.
-
-Retorne mensagens de erro claras em português.
-
----
-
-## 4. Front-end
-
-Mantenha o estilo visual atual do projeto, mas transforme a aplicação em um sistema funcional.
-
-Crie as seguintes telas:
-
-### Dashboard
-
-A tela inicial deve mostrar:
-
-* total de clientes;
-* total de agendamentos;
-* agendamentos do dia;
-* total de produtos;
-* produtos com estoque baixo;
-* lista dos próximos agendamentos.
-
-### Clientes
-
-Criar uma tela para:
-
-* listar clientes;
-* cadastrar cliente;
-* editar cliente;
-* excluir cliente.
-
-Campos do formulário:
-
-* nome;
-* telefone;
-* email;
-* observações.
-
-### Agendamentos
-
-Criar uma tela para:
-
-* listar agendamentos;
-* cadastrar agendamento;
-* editar agendamento;
-* excluir agendamento;
-* alterar status do agendamento.
-
-Campos do formulário:
-
-* cliente;
-* data;
-* horário;
-* serviço;
-* barbeiro;
-* status;
-* observações.
-
-O campo cliente deve ser um select carregado com os clientes cadastrados.
-
-### Produtos
-
-Criar uma tela para:
-
-* listar produtos;
-* cadastrar produto;
-* editar produto;
-* excluir produto.
-
-Campos do formulário:
-
-* nome;
-* categoria;
-* quantidade;
-* quantidade mínima;
-* preço;
-* descrição.
-
-Produtos com estoque baixo devem aparecer destacados visualmente.
-
----
-
-## 5. Integração front-end e back-end
-
-Crie uma camada de services no front-end para consumir a API.
-
-Exemplo de organização esperada:
-
-* services/clientesService.ts
-* services/agendamentosService.ts
-* services/produtosService.ts
-* services/dashboardService.ts
-
-Evite chamar fetch ou axios diretamente espalhado pelos componentes.
-
----
-
-## 6. Navegação
-
-O menu lateral já possui:
-
-* Dashboard
-* Clientes
-* Agendamentos
-* Produtos
-
-Faça cada item navegar para sua respectiva tela.
-
----
-
-## 7. Organização do código
-
-Organize o projeto de forma simples e clara.
-
-No back-end, separar:
-
-* routes
-* controllers
-* services
-* prisma
-
-No front-end, separar:
-
-* pages
-* components
-* services
-* types
-
----
-
-## 8. Interface
-
-A interface deve ser simples, limpa e acadêmica.
-
-Não precisa ser um design avançado, mas deve ser organizada.
-
-Use:
-
-* cards no dashboard;
-* tabelas ou listas para exibir registros;
-* formulários simples;
-* botões de editar e excluir;
-* mensagens básicas de erro e sucesso.
-
----
-
-## 9. Entrega esperada
-
-Ao final, o projeto deve permitir:
-
-* cadastrar, listar, editar e excluir clientes;
-* cadastrar, listar, editar e excluir agendamentos;
-* cadastrar, listar, editar e excluir produtos;
-* visualizar um dashboard com dados reais vindos do banco;
-* rodar front-end, back-end e banco corretamente.
-
-Também mostre ao final:
-
-* quais arquivos foram criados;
-* quais arquivos foram alterados;
-* comandos necessários para rodar o projeto;
-* comandos necessários para executar as migrations do Prisma.
-
-
---- TODO
-
-Falta adicionar React hook form, React Router Dom
-Adicionar a parte de funcionários e relatórios
-Melhorar o design
+==== Prompt 0
+
+Read AGENTS.md, docs/requirements.md, docs/architecture.md, docs/database.md, docs/ui-patterns.md, and the available skills in .agents/skills.
+Do not implement the whole system yet.
+First, analyze the project instructions and create a step-by-step implementation plan for the barbershop management system. Split the work into safe milestones.
+
+==== Resposta 0
+
+Implementation Plan
+The project should be built as an MVP in small, verifiable milestones. The safest path is to establish the foundation first, then implement each business domain end-to-end, and only after that add dashboard/report enhancements.
+Guiding Rules
+- Preserve the monorepo structure: frontend/, backend/, docs/.
+- Use English for code, folders, routes, models, functions, and fields.
+- Use Portuguese for all user-facing UI text, validation messages, toasts, labels, PDF text.
+- Backend must stay layered: routes → controllers → services → repositories → Prisma.
+- Business rules belong in services, not controllers or frontend.
+- Use Zod validation on both frontend and backend.
+- Use logical deletion by default for historical records.
+- Run lint/build/type checks after each milestone when possible.
+Milestone 0: Project Audit And Baseline
+Goal: understand the current codebase state before adding features.
+Tasks:
+1. Inspect existing frontend, backend, prisma, routes, pages, components, and package scripts.
+2. Confirm installed dependencies match the expected stack.
+3. Identify missing base folders.
+4. Check whether Prisma is already initialized.
+5. Check whether Express server, frontend routing, Tailwind, and env handling already exist.
+6. Document any gaps before implementation.
+Verification:
+- npm install if dependencies are missing.
+- npm run build in frontend and backend if scripts exist.
+- No feature implementation yet.
+Skills likely used:
+- None, unless auditing reveals a specific endpoint/page already exists and needs adjustment.
+Milestone 1: Backend Foundation
+Goal: create a stable API base before domain features.
+Tasks:
+1. Configure Express server structure.
+2. Add environment config using env variables, especially DATABASE_URL, PORT, LOG_LEVEL.
+3. Add Prisma client setup.
+4. Add Pino logger in backend/src/config/logger.ts.
+5. Add centralized error handling middleware.
+6. Add request validation middleware pattern for Zod.
+7. Add health endpoint such as GET /health.
+8. Ensure backend responses use consistent error format.
+Verification:
+- Backend starts successfully.
+- GET /health returns success.
+- Backend build passes.
+Skills likely used:
+- create-api-endpoint for the health endpoint and API conventions.
+Milestone 2: Database Schema And Migration
+Goal: define the first stable data model.
+Tasks:
+1. Create or update backend/prisma/schema.prisma.
+2. Add models:
+- Customer
+- Employee
+- Appointment
+- Product
+- StockMovement
+3. Add enums:
+- AppointmentStatus
+- StockMovementType
+- EmployeeRole
+4. Add recommended indexes.
+5. Use active, deletedAt, createdAt, updatedAt where appropriate.
+6. Decide whether appointments use date + time for MVP or startsAt + endsAt.
+Recommended choice:
+- Use date + time for the first MVP because docs/database.md explicitly allows it.
+- Keep calendar conversion in frontend/backend mapping.
+- Consider startsAt + endsAt later if duration/conflict rules become more advanced.
+Verification:
+- Run Prisma migration.
+- Run npx prisma generate.
+- Confirm no generated files expose credentials.
+Milestone 3: Shared Frontend Foundation
+Goal: create reusable UI structure before feature pages.
+Tasks:
+1. Configure app routing in frontend/src/routes.
+2. Create layout components:
+- AppLayout
+- Sidebar
+- Header
+- PageHeader
+3. Add navigation:
+- Dashboard
+- Clientes
+- Funcionários
+- Agendamentos
+- Produtos
+- Estoque
+- Relatórios
+4. Add theme store with Zustand.
+5. Add class-based dark mode support.
+6. Add shared UI components:
+- Button
+- Input
+- Select
+- Textarea
+- Card
+- Badge
+- Modal
+7. Add feedback components:
+- ConfirmToast
+- LoadingState
+- EmptyState
+- ErrorState
+8. Configure API base URL using VITE_API_URL.
+9. Add React-toastify container.
+Verification:
+- Frontend builds.
+- Layout works in light and dark mode.
+- Routes render placeholder pages without backend dependency.
+Skills likely used:
+- create-react-page
+Milestone 4: Customers CRUD
+Goal: implement the first complete CRUD as the pattern for later resources.
+Backend tasks:
+1. Add customer validator.
+2. Add customer repository.
+3. Add customer service.
+4. Add customer controller.
+5. Add customer routes:
+- GET /customers
+- GET /customers/:id
+- POST /customers
+- PUT /customers/:id
+- DELETE /customers/:id
+6. Implement logical deletion/deactivation by default.
+7. Support search by name, phone, or email.
+Frontend tasks:
+1. Add customer types.
+2. Add customer Zod schema.
+3. Add customer API service.
+4. Add CustomersPage.
+5. Add CustomerForm.
+6. Add CustomerTable using @tanstack/react-table.
+7. Add loading, empty, error states.
+8. Add create/edit/deactivate flow.
+9. Add confirmation toast for destructive actions.
+Verification:
+- Create, list, search, edit, deactivate customer.
+- Required name and phone validations work.
+- Backend rejects invalid data.
+- Frontend shows Portuguese messages.
+Skills likely used:
+- create-fullstack-crud
+- create-table-screen
+Milestone 5: Employees CRUD
+Goal: manage employees and prepare appointment dependencies.
+Backend tasks:
+1. Add employee validator.
+2. Add repository, service, controller, routes.
+3. Implement:
+- create
+- list
+- edit
+- deactivate
+- delete only if safe/allowed
+4. Ensure inactive employees can be filtered out for appointment creation.
+Frontend tasks:
+1. Add employee types/schema/service.
+2. Add EmployeesPage.
+3. Add employee form and table.
+4. Show role and active status badges.
+5. Add confirmation toast for deactivate/delete.
+Verification:
+- Create, list, edit, deactivate employee.
+- Inactive employees are visibly identified.
+- Backend validates required name.
+- Employee list can support active-only selection later.
+Skills likely used:
+- create-fullstack-crud
+- create-table-screen
+Milestone 6: Products CRUD
+Goal: create product catalog before stock movement logic.
+Backend tasks:
+1. Add product validator.
+2. Add product repository/service/controller/routes.
+3. Implement product create, list, edit, deactivate.
+4. Validate:
+- name required
+- stock quantity cannot be negative
+- minimum quantity cannot be negative
+- prices optional
+Frontend tasks:
+1. Add product types/schema/service.
+2. Add ProductsPage.
+3. Add product form/table.
+4. Show active/inactive badge.
+5. Show low-stock badge when stockQuantity <= minimumQuantity.
+Verification:
+- Create, list, edit, deactivate product.
+- Negative stock/minimum values rejected.
+- Low-stock status displays correctly.
+Skills likely used:
+- create-fullstack-crud
+- create-table-screen
+- implement-stock-flow for stock-related constraints.
+Milestone 7: Stock Movement Flow
+Goal: implement stock input/output safely with history.
+Backend tasks:
+1. Add stock movement validator.
+2. Add stock movement repository.
+3. Add stock service methods:
+- register input
+- register output
+- list movements
+- list low-stock products
+4. Use database transactions for stock updates.
+5. Ensure stock output cannot produce negative stock.
+6. Ensure inactive products cannot receive movements.
+7. Never physically delete stock movements.
+Routes:
+- GET /stock-movements
+- POST /stock-movements/input
+- POST /stock-movements/output
+- GET /products/low-stock or GET /stock/low-stock
+Frontend tasks:
+1. Add stock movement types/schema/service.
+2. Add stock input/output forms.
+3. Add movement history table.
+4. Add low-stock list/badges.
+5. Show Portuguese error toasts:
+- Estoque insuficiente para esta saída.
+- Produto inativo não pode receber movimentações.
+- Quantidade deve ser maior que zero.
+Verification:
+- Input increases product quantity.
+- Output decreases product quantity.
+- Output above available quantity is rejected.
+- Movement history is preserved.
+- Low-stock products are listed correctly.
+Skills likely used:
+- implement-stock-flow
+- create-table-screen
+- create-api-endpoint
+Milestone 8: Appointments Backend
+Goal: enforce scheduling rules before building the calendar UI.
+Backend tasks:
+1. Add appointment validator.
+2. Add appointment repository/service/controller/routes.
+3. Implement:
+- create appointment
+- list appointments
+- list by date
+- edit appointment
+- cancel appointment
+- mark completed
+4. Validate:
+- customer exists
+- employee exists
+- employee is active
+- date/time required
+- service required
+- status valid
+5. Prevent conflicts for same employee at same date/time, ignoring canceled appointments.
+6. Keep canceled appointments in history.
+Routes:
+- GET /appointments
+- GET /appointments/:id
+- POST /appointments
+- PUT /appointments/:id
+- PATCH /appointments/:id/cancel
+- PATCH /appointments/:id/complete
+- DELETE /appointments/:id only if mapped to logical cancel/deactivation or explicitly allowed.
+Verification:
+- Cannot schedule inactive employee.
+- Cannot schedule same employee in same slot.
+- Cancel keeps appointment in history.
+- Completed/canceled statuses work.
+Skills likely used:
+- create-api-endpoint
+Milestone 9: Appointments Frontend Table And Form
+Goal: make appointment operations usable before calendar complexity.
+Tasks:
+1. Add appointment types/schema/service.
+2. Add AppointmentsPage.
+3. Add appointment form with customer and active employee selects.
+4. Add appointment table using @tanstack/react-table.
+5. Add filters by date/status.
+6. Add row actions:
+- edit
+- mark completed
+- cancel
+7. Add confirmation toast for cancel.
+8. Show backend conflict errors clearly.
+Verification:
+- Create, list, edit, complete, cancel appointments.
+- Conflict warning appears.
+- Inactive employees do not appear in new appointment form.
+Skills likely used:
+- create-react-page
+- create-table-screen
+Milestone 10: Appointment Calendar View
+Goal: add visual schedule management after table/form are stable.
+Tasks:
+1. Add AppointmentCalendar.
+2. Convert backend appointment data into calendar events.
+3. Support day/week/month views.
+4. Use Portuguese labels:
+- Hoje
+- Dia
+- Semana
+- Mês
+- Anterior
+- Próximo
+5. Style status clearly:
+- SCHEDULED → Agendado
+- COMPLETED → Concluído
+- CANCELED → Cancelado
+6. Allow event click for details/actions if useful.
+7. Ensure dark mode remains readable.
+Verification:
+- Calendar displays appointments correctly.
+- Dates/times map correctly.
+- Canceled/completed/scheduled statuses are visually distinct.
+- Conflict errors still come from backend.
+Skills likely used:
+- create-calendar-view
+Milestone 11: Dashboard MVP
+Goal: provide operational overview without overbuilding reports.
+Backend tasks:
+1. Add simple summary endpoints or report endpoints for:
+- appointments today
+- total customers
+- active employees
+- low-stock product count
+- next appointments
+Frontend tasks:
+1. Add DashboardPage.
+2. Add metric cards.
+3. Add today appointments section.
+4. Add low-stock summary.
+5. Add quick actions.
+Verification:
+- Dashboard loads real backend data.
+- Loading/error/empty states exist.
+- Cards are useful, not decorative.
+Skills likely used:
+- create-report-dashboard
+- create-react-page
+Milestone 12: Basic Reports
+Goal: satisfy MVP report requirements with simple structured data.
+Backend endpoints:
+- GET /reports/appointments-by-period
+- GET /reports/appointments-by-employee
+- GET /reports/canceled-appointments
+- GET /reports/customers-by-month
+- GET /reports/low-stock-products
+- GET /reports/stock-movements
+Frontend tasks:
+1. Add ReportsPage.
+2. Add report filters:
+- start date
+- end date
+- employee where useful
+- product where useful
+- movement type where useful
+3. Add summary cards.
+4. Add simple tables.
+5. Add Recharts visualizations only where useful.
+Verification:
+- Reports return structured data.
+- Date filters work.
+- Empty states work.
+- Charts are readable in dark mode.
+Skills likely used:
+- create-report-dashboard
+- create-table-screen
+Milestone 13: PDF Exports As Enhancement
+Goal: add PDF only after reports are stable.
+Reports to prioritize:
+1. Appointments report.
+2. Stock movements report.
+3. Low-stock products report.
+Tasks:
+1. Add PDF components under frontend/src/components/pdf.
+2. Use structured backend report data.
+3. Include:
+- title
+- generation date
+- applied filters
+- table/list
+- system name
+4. Add Exportar PDF buttons.
+Verification:
+- PDFs generate with current filters.
+- Text is in Portuguese.
+- Layout remains readable with real data.
+Skills likely used:
+- create-pdf-report
+Milestone 14: Seed Data And Manual Testing
+Goal: make local development and demos easier.
+Tasks:
+1. Add safe fake seed data:
+- admin employee
+- barbers
+- customers
+- products
+- appointments
+- stock movements
+2. Ensure seed data has no real personal data.
+3. Test main flows manually.
+Verification checklist:
+- Customer CRUD.
+- Employee CRUD.
+- Appointment create/edit/cancel/conflict.
+- Product CRUD.
+- Stock input/output.
+- Negative stock prevention.
+- Low-stock list.
+- Dashboard.
+- Reports.
+Milestone 15: Hardening And Polish
+Goal: stabilize MVP for review/demo.
+Tasks:
+1. Review error handling consistency.
+2. Review loading/empty/error states.
+3. Review dark mode.
+4. Review responsiveness so smaller screens do not break.
+5. Review Portuguese UI text.
+6. Review TypeScript explicit types.
+7. Remove unused code.
+8. Ensure no credentials are committed.
+9. Run builds/lints.
+Verification:
+- npm run lint frontend.
+- npm run build frontend.
+- npm run lint backend.
+- npm run build backend.
+- Prisma generate succeeds.
+- Manual flow passes.
+Recommended Build Order
+ 1. Backend foundation.
+ 2. Prisma schema.
+ 3. Frontend layout/theme/API foundation.
+ 4. Customers.
+ 5. Employees.
+ 6. Products.
+ 7. Stock movements.
+ 8. Appointments backend.
+ 9. Appointments table/form.
+10. Appointment calendar.
+11. Dashboard.
+12. Reports.
+13. PDF exports.
+14. Seed/manual tests.
+15. Hardening.
+Deferred From MVP
+- Login and real role-based permissions.
+- Customer-facing area.
+- WhatsApp integration.
+- Online payments.
+- Google Calendar integration.
+- Advanced dashboards.
+- Complex appointment duration logic.
+- Excel export.
+- Audit logs.
+- Financial management.
+
+==== Prompt 1
+
+Execute only Milestone 1 from the approved implementation plan.
+
+Goal: create the initial project structure and base configuration for the full stack barbershop management system.
+
+Before editing files, read:
+
+AGENTS.md
+docs/requirements.md
+docs/architecture.md
+docs/database.md
+docs/ui-patterns.md
+.agents/skills/
+
+Rules:
+
+Do not implement domain features yet.
+Do not create customers, employees, appointments, products, stock, reports, calendar, charts, or PDF logic yet.
+Only create the initial monorepo structure, frontend setup, backend setup, TypeScript configuration, basic scripts, environment examples, and basic app entry points.
+Follow the documented architecture.
+Keep code names in English.
+Keep user-facing text in Portuguese.
+After finishing, run the available install/build/lint checks if possible.
+Report changed files, executed commands, failed commands, and pending items.
+
+
+==== Resposta 1
+
+Milestone 1 Completed
+Criei apenas a fundação do monorepo, sem implementar funcionalidades de clientes, funcionários, agendamentos, produtos, estoque, relatórios, calendário, gráficos ou PDF.
+O Que Foi Criado
+- Monorepo npm com workspaces: frontend e backend.
+- Frontend React + TypeScript + Vite + Tailwind.
+- Backend Express + TypeScript + Pino + Zod + Prisma.
+- Configurações base de lint, build, TypeScript e env examples.
+- Entrada React básica com texto em português.
+- API Express básica com GET /health.
+- Prisma inicial apenas com generator e datasource, sem modelos de domínio.
+- Estrutura de pastas documentada para futuras features.
+Arquivos Principais
+- package.json
+- package-lock.json
+- .gitignore
+- .editorconfig
+- frontend/package.json
+- frontend/.env.example
+- frontend/index.html
+- frontend/vite.config.ts
+- frontend/tailwind.config.ts
+- frontend/postcss.config.js
+- frontend/eslint.config.js
+- frontend/tsconfig*.json
+- frontend/src/main.tsx
+- frontend/src/App.tsx
+- frontend/src/routes/AppRoutes.tsx
+- frontend/src/pages/HomePage.tsx
+- frontend/src/services/api.ts
+- frontend/src/styles/index.css
+- frontend/src/vite-env.d.ts
+- backend/package.json
+- backend/.env.example
+- backend/tsconfig.json
+- backend/eslint.config.js
+- backend/prisma/schema.prisma
+- backend/src/app.ts
+- backend/src/server.ts
+- backend/src/config/env.ts
+- backend/src/config/logger.ts
+- backend/src/config/prisma.ts
+- backend/src/controllers/healthController.ts
+- backend/src/routes/healthRoutes.ts
+- backend/src/middlewares/errorHandler.ts
+- backend/src/middlewares/notFoundHandler.ts
+Comandos Executados
+- npm install passou.
+- npx prisma generate passou.
+- npm run build passou após ajuste de configuração.
+- npm run lint passou após ajuste de configuração.
+Falhas Corrigidas
+- npm run build falhou inicialmente porque faltava frontend/src/vite-env.d.ts.
+- npm run lint falhou inicialmente porque o lint backend analisava eslint.config.js CommonJS e reclamava de _next não usado.
+- Ambos foram corrigidos e os checks passaram depois.
+Observação De Worktree
+O git status mostra várias deleções/modificações já existentes no repositório pai, incluindo arquivos antigos de domínio. Eu não reverti nem restaurei essas mudanças, conforme a regra de não mexer em alterações não solicitadas.
+Pendências
+- Criar modelos Prisma e migração inicial no próximo marco.
+- Implementar CRUDs e regras de negócio somente nos milestones seguintes.
+- Configurar .env real localmente quando for conectar ao banco Neon/PostgreSQL.
+
+===== Prompt 2
+
+Execute Milestone 2 only: configure Prisma, PostgreSQL/Neon connection, Pino logger, Zod validation base, Express app structure, and the initial database schema from docs/database.md. Do not implement frontend feature pages yet.
+
+==== Resposta 2
+
+# Todos
+[✓] Revisar backend e schema Prisma atuais
+[✓] Aplicar schema inicial e configuração base Prisma/PostgreSQL
+[✓] Adicionar base reutilizável de validação Zod/Express se faltar
+[✓] Executar Prisma generate, build e lint
+[✓] Reportar arquivos alterados, comandos e pendências
+Milestone 2 Completed
+Configurei somente a base backend/database. Não criei páginas frontend nem implementei fluxos de domínio.
+Alterado
+- backend/prisma/schema.prisma
+- Adicionado schema inicial de docs/database.md:
+- Customer
+- Employee
+- Appointment
+- Product
+- StockMovement
+- AppointmentStatus
+- StockMovementType
+- EmployeeRole
+- Índices e @@map conforme documentação.
+- backend/src/config/env.ts
+- DATABASE_URL agora é obrigatório para execução real da API.
+- backend/src/config/prisma.ts
+- Prisma Client configurado com logs de error e warn.
+- backend/src/middlewares/validateRequest.ts
+- Middleware base reutilizável para validação Zod de body, params e query.
+- backend/src/errors/AppError.ts
+- Erro base de aplicação com statusCode.
+- backend/src/middlewares/errorHandler.ts
+- Tratamento de ZodError e AppError com respostas consistentes.
+Comandos Executados
+- npx prisma validate
+- Falhou inicialmente porque não havia DATABASE_URL real no ambiente.
+- $env:DATABASE_URL='postgresql://user:password@localhost:5432/barbershop'; npx prisma validate
+- Passou.
+- npx prisma generate
+- Passou.
+- npm run build
+- Passou.
+- npm run lint
+- Passou.
+Não Executado
+- npx prisma migrate dev
+- Não executei porque não há conexão real Neon/PostgreSQL configurada no ambiente atual.
+Pendências
+- Criar .env local com DATABASE_URL real.
+- Rodar npx prisma migrate dev quando a conexão PostgreSQL/Neon estiver disponível.
+- Implementar repositórios, services, controllers e rotas de domínio apenas nos próximos milestones.
+
+===== Prompt 3
+
+Execute only Milestone 3: Shared Frontend Foundation.
+
+Goal: create the reusable frontend foundation before implementing real feature pages.
+
+Before editing files, read:
+
+* AGENTS.md
+* docs/requirements.md
+* docs/architecture.md
+* docs/database.md
+* docs/ui-patterns.md
+* .agents/skills/create-react-page/SKILL.md
+
+Scope for this milestone:
+
+1. Configure app routing in `frontend/src/routes`.
+2. Create the main layout components:
+
+   * AppLayout
+   * Sidebar
+   * Header
+   * PageHeader
+3. Add navigation items:
+
+   * Dashboard
+   * Clientes
+   * Funcionários
+   * Agendamentos
+   * Produtos
+   * Estoque
+   * Relatórios
+4. Create placeholder pages only:
+
+   * DashboardPage
+   * CustomersPage
+   * EmployeesPage
+   * AppointmentsPage
+   * ProductsPage
+   * StockPage
+   * ReportsPage
+5. Add theme store with Zustand.
+6. Add class-based dark mode support.
+7. Add a theme toggle in the interface.
+8. Add shared UI components:
+
+   * Button
+   * Input
+   * Select
+   * Textarea
+   * Card
+   * Badge
+   * Modal
+9. Add feedback components:
+
+   * ConfirmToast
+   * LoadingState
+   * EmptyState
+   * ErrorState
+10. Configure API base URL using `VITE_API_URL`.
+11. Add React-toastify container.
+12. Ensure the layout works in light and dark mode.
+
+Rules:
+
+* Do not implement real domain features yet.
+* Do not connect pages to backend endpoints yet.
+* Do not create customer, employee, appointment, product, stock, report, calendar, chart, or PDF logic yet.
+* Placeholder pages are allowed.
+* Keep code, file names, components, functions, and variables in English.
+* Keep user-facing UI text in Portuguese.
+* Use Tailwind CSS.
+* Use React Icons where useful.
+* Use React Spring only for subtle layout or page animations if appropriate.
+* Do not use SweetAlert2.
+* Do not use Framer Motion.
+* Preserve the existing project structure.
+
+Verification:
+
+* Run frontend build if possible.
+* Run lint if available.
+* Verify all routes render placeholder pages.
+* Verify the sidebar navigation works.
+* Verify light/dark mode toggle works.
+* Verify React-toastify container is configured.
+* Report changed files, executed commands, failed commands, and pending items.
+
+===== Resposta 3 
+
+Milestone 3 Completed
+Criei a fundação frontend compartilhada sem implementar features reais nem conectar páginas ao backend.
+Implementado
+- Rotas em frontend/src/routes/AppRoutes.tsx.
+- Layout principal com AppLayout, Sidebar, Header, PageHeader.
+- Navegação:
+- Dashboard
+- Clientes
+- Funcionários
+- Agendamentos
+- Produtos
+- Estoque
+- Relatórios
+- Páginas placeholder:
+- DashboardPage
+- CustomersPage
+- EmployeesPage
+- AppointmentsPage
+- ProductsPage
+- StockPage
+- ReportsPage
+- Store de tema com Zustand em frontend/src/stores/themeStore.ts.
+- Dark mode por classe dark no documentElement.
+- Toggle de tema no header.
+- ToastContainer configurado em App.
+- API base URL já centralizada via VITE_API_URL em frontend/src/services/api.ts.
+- Componentes UI:
+- Button
+- Input
+- Select
+- Textarea
+- Card
+- Badge
+- Modal
+- Componentes feedback:
+- ConfirmToast
+- LoadingState
+- EmptyState
+- ErrorState
+- Helper cn em frontend/src/utils/cn.ts.
+- CSS global com tokens básicos light/dark.
+Arquivos Alterados/Criados
+- frontend/src/App.tsx
+- frontend/src/main.tsx
+- frontend/src/routes/AppRoutes.tsx
+- frontend/src/routes/navigation.ts
+- frontend/src/stores/themeStore.ts
+- frontend/src/components/layout/AppLayout.tsx
+- frontend/src/components/layout/Sidebar.tsx
+- frontend/src/components/layout/Header.tsx
+- frontend/src/components/layout/PageHeader.tsx
+- frontend/src/components/ui/Button.tsx
+- frontend/src/components/ui/Input.tsx
+- frontend/src/components/ui/Select.tsx
+- frontend/src/components/ui/Textarea.tsx
+- frontend/src/components/ui/Card.tsx
+- frontend/src/components/ui/Badge.tsx
+- frontend/src/components/ui/Modal.tsx
+- frontend/src/components/feedback/ConfirmToast.tsx
+- frontend/src/components/feedback/LoadingState.tsx
+- frontend/src/components/feedback/EmptyState.tsx
+- frontend/src/components/feedback/ErrorState.tsx
+- frontend/src/pages/DashboardPage.tsx
+- frontend/src/pages/CustomersPage.tsx
+- frontend/src/pages/EmployeesPage.tsx
+- frontend/src/pages/AppointmentsPage.tsx
+- frontend/src/pages/ProductsPage.tsx
+- frontend/src/pages/StockPage.tsx
+- frontend/src/pages/ReportsPage.tsx
+- frontend/src/styles/index.css
+- frontend/src/utils/cn.ts
+- Removido frontend/src/pages/HomePage.tsx, substituído por DashboardPage.
+Comandos Executados
+- npm run build em frontend passou.
+- npm run lint em frontend passou.
+Verificação
+- Todas as rotas placeholder estão registradas e compilando.
+- Sidebar usa NavLink com estado ativo.
+- Toggle light/dark aplica a classe dark e persiste em localStorage.
+- React-toastify está configurado.
+- Layout e componentes usam Tailwind com variantes dark mode.
+Observação
+O worktree já contém várias alterações/deleções preexistentes fora deste marco. Não reverti nem modifiquei essas mudanças além dos arquivos necessários para a fundação frontend.
+Pendências
+- Teste visual manual em navegador.
+- Implementar features reais apenas nos próximos milestones.
+
+===== Prompt 4
+Execute only Milestone 4: Customers feature.
+
+Goal: implement the complete Customers CRUD.
+
+Read AGENTS.md, docs/requirements.md, docs/architecture.md, docs/database.md, docs/ui-patterns.md, and .agents/skills/create-fullstack-crud/SKILL.md.
+
+Implement backend routes, controller, service, repository, Zod validation, Prisma integration, frontend page, form, table with @tanstack/react-table, toast feedback, loading, empty and error states.
+
+Do not implement other features.
+
+Run build/lint if possible and report changed files, executed commands, failed commands, and pending items.
+
+
+==== Resposta 4
+
+Milestone 4 Completed
+Implemented only the Customers CRUD feature.
+Backend
+- Added GET /customers
+- Added GET /customers/:id
+- Added POST /customers
+- Added PUT /customers/:id
+- Added DELETE /customers/:id as logical deactivation
+- Added Zod validation for body, params, and query
+- Added repository/service/controller layers
+- Registered customer routes in Express
+- Added async route wrapper
+Frontend
+- Replaced Customers placeholder page with a working CRUD screen
+- Added customer form with React Hook Form + Zod
+- Added customer table with @tanstack/react-table
+- Added search by name, phone, or email
+- Added create/edit modal
+- Added deactivate confirmation toast
+- Added loading, empty, and error states
+- Added success/error toast feedback
+Changed Files
+- backend/src/app.ts
+- backend/src/controllers/customerController.ts
+- backend/src/repositories/customerRepository.ts
+- backend/src/routes/customerRoutes.ts
+- backend/src/services/customerService.ts
+- backend/src/validators/customerValidator.ts
+- backend/src/utils/asyncHandler.ts
+- frontend/src/pages/CustomersPage.tsx
+- frontend/src/features/customers/components/CustomerForm.tsx
+- frontend/src/features/customers/components/CustomerTable.tsx
+- frontend/src/features/customers/services/customerService.ts
+- frontend/src/features/customers/schemas/customerSchema.ts
+- frontend/src/features/customers/types/customer.ts
+Commands Executed
+- npm run build
+- npm run lint
+Command Results
+- First npm run build failed due backend TypeScript param typing in customerController.ts.
+- Fixed the typing issue.
+- Final npm run build passed.
+- Final npm run lint passed.
+Pending Items
+- Run Prisma migration against a real PostgreSQL/Neon database if not already done.
+- Manually test the full CRUD flow with the backend running and DATABASE_URL configured.
+- Implement other features only in later milestones.
+
+
+===== Prompt 5
+
+Execute only Milestone 5: Employees feature.
+
+Goal: implement the complete Employees CRUD.
+
+Read the project docs and use .agents/skills/create-fullstack-crud/SKILL.md.
+
+Implement backend and frontend for employees, including active/inactive status, role field, table, form, validation, toast feedback, and delete/deactivate confirmation.
+
+Do not implement appointments, products, stock, reports, calendar, charts, or PDF.
+
+Run build/lint if possible and report changed files, executed commands, failed commands, and pending items.
+
+
+===== Resposta 5
+
+Milestone 5 Completed
+Implemented only the Employees CRUD feature. No appointments, products, stock, reports, calendar, charts, or PDF logic was added.
+Backend
+- Added GET /employees
+- Added GET /employees/:id
+- Added POST /employees
+- Added PUT /employees/:id
+- Added DELETE /employees/:id as logical deactivation
+- Added Zod validation for employee fields, params, and search query
+- Added role validation using Prisma EmployeeRole
+- Added repository, service, controller, and route layers
+- Registered /employees in Express
+Frontend
+- Replaced the Employees placeholder with a working CRUD screen
+- Added employee form with React Hook Form + Zod
+- Added role select:
+- Administrador
+- Barbeiro
+- Assistente
+- Added active/inactive checkbox in the form
+- Added table with @tanstack/react-table
+- Added role and status badges
+- Added search by name, phone, or email
+- Added create/edit modal
+- Added deactivate confirmation toast
+- Added loading, empty, and error states
+- Added success/error toast feedback
+Changed Files
+- backend/src/app.ts
+- backend/src/controllers/employeeController.ts
+- backend/src/repositories/employeeRepository.ts
+- backend/src/routes/employeeRoutes.ts
+- backend/src/services/employeeService.ts
+- backend/src/validators/employeeValidator.ts
+- frontend/src/pages/EmployeesPage.tsx
+- frontend/src/features/employees/components/EmployeeForm.tsx
+- frontend/src/features/employees/components/EmployeeTable.tsx
+- frontend/src/features/employees/services/employeeService.ts
+- frontend/src/features/employees/schemas/employeeSchema.ts
+- frontend/src/features/employees/types/employee.ts
+Commands Executed
+- npm run build
+- npm run lint
+Command Results
+- npm run build passed.
+- npm run lint passed.
+Pending Items
+- Run Prisma migration against a real PostgreSQL/Neon database if not already done.
+- Manually test CRUD with backend running and DATABASE_URL configured.
+- Later appointment forms must use only active employees.
+
+===== Prompt 6
+
+Execute only Milestone 6: Products feature.
+
+Goal: implement the complete Products CRUD.
+
+Read the project docs and use .agents/skills/create-fullstack-crud/SKILL.md.
+
+Implement backend and frontend for products, including stock quantity, minimum quantity, cost price, sale price, active/inactive status, low-stock badge, table, form, validation, toast feedback, and delete/deactivate confirmation.
+
+Do not implement stock movements yet.
+
+Run build/lint if possible and report changed files, executed commands, failed commands, and pending items.
+
+===== Resposta 6
+
+Milestone 6 Completed
+Implemented only the Products CRUD feature. Stock movements were not implemented.
+Backend
+- Added GET /products
+- Added GET /products/:id
+- Added POST /products
+- Added PUT /products/:id
+- Added DELETE /products/:id as logical deactivation
+- Added validation for:
+- name required
+- stock quantity non-negative integer
+- minimum quantity non-negative integer
+- optional cost price non-negative
+- optional sale price non-negative
+- active/inactive status
+- Added repository, service, controller, and route layers
+- Registered /products in Express
+Frontend
+- Replaced Products placeholder with a working CRUD screen
+- Added product form with:
+- name
+- description
+- stock quantity
+- minimum quantity
+- cost price
+- sale price
+- active status
+- Added product table with @tanstack/react-table
+- Added low-stock badge when stockQuantity <= minimumQuantity
+- Added active/inactive badge
+- Added create/edit modal
+- Added search by name or description
+- Added deactivate confirmation toast
+- Added loading, empty, and error states
+- Added success/error toast feedback
+Changed Files
+- backend/src/app.ts
+- backend/src/controllers/productController.ts
+- backend/src/repositories/productRepository.ts
+- backend/src/routes/productRoutes.ts
+- backend/src/services/productService.ts
+- backend/src/validators/productValidator.ts
+- frontend/src/pages/ProductsPage.tsx
+- frontend/src/features/products/components/ProductForm.tsx
+- frontend/src/features/products/components/ProductTable.tsx
+- frontend/src/features/products/services/productService.ts
+- frontend/src/features/products/schemas/productSchema.ts
+- frontend/src/features/products/types/product.ts
+Commands Executed
+- npm run build
+- npm run lint
+Command Results
+- npm run build passed.
+- npm run lint passed.
+Pending Items
+- Run Prisma migration against the real PostgreSQL/Neon database if not already done.
+- Manually test product CRUD with backend running and DATABASE_URL configured.
+- Implement stock movements only in the next stock milestone.
+
+===== Prompt 7
+
+Execute only Milestone 7: Stock Movements feature.
+
+Goal: implement stock input, stock output, stock movement history, and low-stock behavior.
+
+Read the project docs and use .agents/skills/implement-stock-flow/SKILL.md.
+
+Implement backend stock rules, Prisma transaction, Zod validation, routes, services, repositories, frontend stock forms, movement table, low-stock feedback, and toast messages.
+
+Stock output must never allow negative stock.
+
+Do not implement appointments, reports, charts, or PDF.
+
+Run build/lint if possible and report changed files, executed commands, failed commands, and pending items.
+
+
+===== Resposta 7
+
++ Thought: Consolidating file updates · 2.8s
+Milestone 7 Completed
+Implemented only the Stock Movements feature. No appointments, reports, charts, or PDF were added.
+Backend
+- Added GET /stock-movements
+- Added GET /stock-movements/low-stock-products
+- Added POST /stock-movements/input
+- Added POST /stock-movements/output
+- Added Zod validation for stock movement payloads and filters
+- Added stock movement repository, service, controller, and routes
+- Registered /stock-movements in Express
+- Stock input increases product quantity
+- Stock output decreases product quantity
+- Stock output is blocked when it would make stock negative
+- Inactive products cannot receive stock movements
+- Stock update and movement creation run in a Prisma transaction
+- Stock updates use atomic increment/decrement
+Frontend
+- Replaced Stock placeholder page with working stock UI
+- Added stock input form
+- Added stock output form with confirmation toast
+- Added stock movement history table using @tanstack/react-table
+- Added low-stock product feedback section
+- Added loading, empty, and error states
+- Added toast messages for success/error feedback
+- Product select uses active products from the products service
+Changed Files
+- backend/src/app.ts
+- backend/src/controllers/stockMovementController.ts
+- backend/src/repositories/stockMovementRepository.ts
+- backend/src/routes/stockMovementRoutes.ts
+- backend/src/services/stockMovementService.ts
+- backend/src/validators/stockMovementValidator.ts
+- frontend/src/pages/StockPage.tsx
+- frontend/src/features/stock/components/StockMovementForm.tsx
+- frontend/src/features/stock/components/StockMovementTable.tsx
+- frontend/src/features/stock/services/stockMovementService.ts
+- frontend/src/features/stock/schemas/stockMovementSchema.ts
+- frontend/src/features/stock/types/stockMovement.ts
+Commands Executed
+- npm run build
+- npm run lint
+Command Results
+- npm run build passed.
+- npm run lint passed.
+Pending Items
+- Run Prisma migration against the real PostgreSQL/Neon database if not already done.
+- Manually test input/output with backend running and DATABASE_URL configured.
+- Verify output rejection with insufficient stock using real data.
+
+===== Respotsa 8
+
+Milestone 8 Completed
+Implemented only Appointments and Calendar. No reports, charts, or PDF were added.
+Backend
+- Added GET /appointments
+- Added GET /appointments/:id
+- Added POST /appointments
+- Added PUT /appointments/:id
+- Added PATCH /appointments/:id/cancel
+- Added PATCH /appointments/:id/complete
+- Added DELETE /appointments/:id
+- Added appointment Zod validation
+- Added repository, service, controller, and routes
+- Registered /appointments in Express
+- Validates customer exists and is active
+- Validates employee exists and is active
+- Keeps canceled appointments in history
+- Prevents conflicts for the same employee
+- Conflict rule uses 1-hour appointment blocks because the current schema stores date + time without duration/end time
+Frontend
+- Replaced Appointments placeholder with working screen
+- Added appointment form with:
+- customer
+- employee
+- date
+- time
+- service
+- status
+- notes
+- Added table view with @tanstack/react-table
+- Added calendar view with react-big-calendar
+- Added Portuguese calendar labels
+- Added status styling:
+- Agendado
+- Concluído
+- Cancelado
+- Added create/edit modal
+- Added complete and cancel actions with confirmation toast
+- Added conflict/error toast feedback
+- Added loading and error states
+- Added date-fns for calendar localizer
+Changed Files
+- backend/src/app.ts
+- backend/src/controllers/appointmentController.ts
+- backend/src/repositories/appointmentRepository.ts
+- backend/src/routes/appointmentRoutes.ts
+- backend/src/services/appointmentService.ts
+- backend/src/validators/appointmentValidator.ts
+- frontend/package.json
+- package-lock.json
+- frontend/src/pages/AppointmentsPage.tsx
+- frontend/src/features/appointments/components/AppointmentForm.tsx
+- frontend/src/features/appointments/components/AppointmentTable.tsx
+- frontend/src/features/appointments/components/AppointmentCalendar.tsx
+- frontend/src/features/appointments/services/appointmentService.ts
+- frontend/src/features/appointments/schemas/appointmentSchema.ts
+- frontend/src/features/appointments/types/appointment.ts
+Commands Executed
+- npm install
+- npm run build
+- npm run lint
+Command Results
+- npm install passed.
+- npm run build passed.
+- npm run lint passed.
+- Build emitted a Vite warning about a large JS chunk after adding the calendar dependency; it is not a failure.
+Pending Items
+- Run Prisma migration against the real PostgreSQL/Neon database if not already done.
+- Manually test appointment creation/edit/cancel/complete with backend running.
+- If future scheduling needs custom durations, update the schema to use startsAt and endsAt.
+
+
+
+
+===== Prompt 9 
+
+Execute only Milestone 9: Reports and Dashboard.
+
+Goal: implement simple administrative reports and dashboard charts.
+
+Read the project docs and use .agents/skills/create-report-dashboard/SKILL.md.
+
+Implement backend report endpoints and frontend dashboard/report views using summary cards, tables, filters, and Recharts.
+
+Reports must include appointments by period, appointments by employee, canceled appointments, customers by month, low-stock products, and stock movements.
+
+Do not implement PDF export yet.
+
+Run build/lint if possible and report changed files, executed commands, failed commands, and pending items.
+
+
+===== Resposta 9 
+
+Milestone 9 foi concluído.
+Alterações principais:
+- Criei frontend de relatórios em frontend/src/features/reports/.
+- Atualizei frontend/src/pages/DashboardPage.tsx com cards, próximos agendamentos e gráfico.
+- Atualizei frontend/src/pages/ReportsPage.tsx com filtros, cards, gráficos e tabelas.
+- Adicionei componentes simples de gráficos:
+- frontend/src/components/charts/SimpleBarChart.tsx
+- frontend/src/components/charts/SimpleLineChart.tsx
+- Backend de relatórios já estava integrado em /reports.
+Validação executada:
+- frontend: npm run build passou.
+- frontend: npm run lint passou.
+- backend: npm run build passou.
+- backend: npm run lint passou.
+Observação:
+- O build frontend ainda mostra o aviso já conhecido de chunk maior que 500 kB no Vite. Não é erro.
+- O worktree tem muitas alterações/deleções preexistentes fora desta etapa; não reverti nada.
+
+===== Prompt 10
+
+Execute only Milestone 10: PDF Export.
+
+Goal: implement simple PDF report export.
+
+Read the project docs and use .agents/skills/create-pdf-report/SKILL.md.
+
+Use @react-pdf/renderer to generate PDF exports for selected reports, starting with appointments report and stock report.
+
+PDFs must include title, generation date, applied filters, and report data. User-facing PDF text must be in Portuguese.
+
+Do not add server-side PDF generation unless necessary.
+
+Run build/lint if possible and report changed files, executed commands, failed commands, and pending items.
+
+
+===== Respota 10
+
+Milestone 10: PDF Export concluído.
+O que foi feito:
+- Adicionei exportação PDF no frontend usando @react-pdf/renderer.
+- Não adicionei geração de PDF no backend.
+- PDFs incluem título, nome do sistema, data de geração, filtros aplicados, resumo e dados em tabela.
+- Textos dos PDFs estão em português.
+- A página de relatórios agora tem botões:
+- Exportar agendamentos
+- Exportar estoque
+- Se não houver dados para exportar, mostra toast de erro.
+Arquivos alterados:
+- frontend/src/components/pdf/AppointmentsReportPdf.tsx
+- frontend/src/components/pdf/StockReportPdf.tsx
+- frontend/src/pages/ReportsPage.tsx
+Comandos executados:
+- frontend: npm run build passou.
+- frontend: npm run lint passou.
+- backend: npm run build passou.
+- backend: npm run lint passou.
+Comandos com falha:
+- Nenhum.
+Observação:
+- O build frontend manteve o aviso conhecido de chunk maior que 500 kB por causa do bundle, agora maior com @react-pdf/renderer. Não bloqueia o build.
+Pendências:
+- Nenhuma pendência funcional do Milestone 10.
+
+
+===== Prompt 11
+
+Execute only Milestone 11: Final Review and Fixes.
+
+Goal: review the full system, fix integration issues, and prepare the project for presentation.
+
+Read all project docs and inspect frontend and backend.
+
+Check routes, forms, validations, API integration, Prisma schema, dark mode, toast feedback, calendar, tables, reports, and PDF export.
+
+Run available build/lint commands. Fix errors found during verification.
+
+Do not add new features unless required to fix broken functionality.
+
+Report changed files, executed commands, failed commands, remaining issues, and presentation-ready status.
+
+===== Resposta 11
+
+Milestone 11 concluído.
+Correções feitas
+- Corrigi validação backend de datas em relatórios para aceitar apenas YYYY-MM-DD.
+- Corrigi período invertido em relatórios: data inicial maior que data final agora retorna erro de validação.
+- Corrigi filtro de data final em relatórios de estoque para incluir o dia inteiro.
+- Corrigi validação de horário de agendamento para bloquear horários inválidos como 99:99.
+- Corrigi o formulário de saída de estoque para não limpar os dados antes da confirmação.
+- Adicionei rota fallback 404 para URLs inválidas.
+- Melhorei contraste de gráficos em dark mode.
+- Adicionei estilos dark mode para react-big-calendar.
+- Adicionei migration inicial Prisma para o schema atual, deixando o banco reproduzível para apresentação.
+Arquivos alterados
+- backend/src/validators/reportValidator.ts
+- backend/src/services/reportService.ts
+- backend/src/validators/appointmentValidator.ts
+- backend/prisma/migrations/migration_lock.toml
+- backend/prisma/migrations/20260626000000_init/migration.sql
+- frontend/src/features/stock/components/StockMovementForm.tsx
+- frontend/src/pages/StockPage.tsx
+- frontend/src/pages/NotFoundPage.tsx
+- frontend/src/routes/AppRoutes.tsx
+- frontend/src/components/charts/SimpleBarChart.tsx
+- frontend/src/components/charts/SimpleLineChart.tsx
+- frontend/src/styles/index.css
+Comandos executados
+- frontend: npm run build passou.
+- frontend: npm run lint passou.
+- backend: npm run build passou.
+- backend: npm run lint passou.
+- backend: npx prisma validate passou com DATABASE_URL temporária local.
+Comandos com falha
+- Nenhum.
+Questões restantes
+- O build frontend ainda mostra aviso de chunk maior que 500 kB, principalmente por calendário, gráficos e PDF. Não impede apresentação.
+- Teste manual completo com banco real ainda depende de DATABASE_URL configurado e migrations aplicadas.
+Status
+- Projeto está presentation-ready do ponto de vista de build, lint, schema Prisma, rotas principais, validações, dark mode, calendário, tabelas, relatórios e exportação PDF.

@@ -1,10 +1,8 @@
-import { Request, Response } from "express";
+import type { Request, Response } from "express";
 
-export class HealthController {
-  show(_request: Request, response: Response) {
-    return response.json({
-      message: "API do Sistema Interno de Barbearia funcionando com sucesso.",
-    });
-  }
+export function getHealth(_request: Request, response: Response): Response {
+  return response.status(200).json({
+    status: "ok",
+    message: "API em funcionamento.",
+  });
 }
-

@@ -1,25 +1,35 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { Layout } from "../components/Layout";
-import { Agendamentos } from "../pages/Agendamentos";
-import { Clientes } from "../pages/Clientes";
-import { Dashboard } from "../pages/Dashboard";
-import { Funcionarios } from "../pages/Funcionarios";
-import { Produtos } from "../pages/Produtos";
-import { Relatorios } from "../pages/Relatorios";
+import { Route, Routes } from "react-router-dom";
 
-export function AppRoutes() {
+import { AppLayout } from "../components/layout/AppLayout";
+import { AppointmentsPage } from "../pages/AppointmentsPage";
+import { CustomersPage } from "../pages/CustomersPage";
+import { DashboardPage } from "../pages/DashboardPage";
+import { EmployeesPage } from "../pages/EmployeesPage";
+import { BootstrapPage } from "../pages/BootstrapPage";
+import { LoginPage } from "../pages/LoginPage";
+import { NotFoundPage } from "../pages/NotFoundPage";
+import { ProductsPage } from "../pages/ProductsPage";
+import { ReportsPage } from "../pages/ReportsPage";
+import { StockPage } from "../pages/StockPage";
+import { ProtectedRoute } from "./ProtectedRoute";
+
+export function AppRoutes(): JSX.Element {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route element={<Layout />}>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/clientes" element={<Clientes />} />
-          <Route path="/agendamentos" element={<Agendamentos />} />
-          <Route path="/produtos" element={<Produtos />} />
-          <Route path="/funcionarios" element={<Funcionarios />} />
-          <Route path="/relatorios" element={<Relatorios />} />
+    <Routes>
+      <Route path="/bootstrap" element={<BootstrapPage />} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route element={<ProtectedRoute />}>
+        <Route element={<AppLayout />}>
+          <Route path="/" element={<DashboardPage />} />
+          <Route path="/customers" element={<CustomersPage />} />
+          <Route path="/employees" element={<EmployeesPage />} />
+          <Route path="/appointments" element={<AppointmentsPage />} />
+          <Route path="/products" element={<ProductsPage />} />
+          <Route path="/stock" element={<StockPage />} />
+          <Route path="/reports" element={<ReportsPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
-      </Routes>
-    </BrowserRouter>
+      </Route>
+    </Routes>
   );
 }
